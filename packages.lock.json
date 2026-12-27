@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "dependencies": {
+    ".NETFramework,Version=v4.8": {
+      "Microsoft.NETFramework.ReferenceAssemblies.net48": {
+        "type": "Direct",
+        "requested": "[1.0.3, )",
+        "resolved": "1.0.3",
+        "contentHash": "XWKgyeNadNcTQaIVvQB8BrdCNrEar6fo/de1OdQRZ9HFy0jcBSaM8IV5q64ZampsSnC8AlTsACaGZUuoFw41RA=="
+      },
+      "Microsoft.CSharp": {
+        "type": "Transitive",
+        "resolved": "4.7.0",
+        "contentHash": "LJaYhRX5VxTUuD9WUPGD3GpWTgs89SVfoOPvSEdt66tL3lQvny9sR/ZiC3px1qUV5EFebS44i2CBeiliHVaQ3w=="
+      },
+      "RAGENativeUI": {
+        "type": "Direct",
+        "requested": "[1.9.3, )",
+        "resolved": "1.9.3",
+        "contentHash": "03F3iaY2oUIO0nj68B07Pq9mCNeBdgH2F6CdTLC9fJ+JqgObdkqLnXEQhmyu+zynlcDBD9f82eaip/ICsgeALQ==",
+        "dependencies": {
+          "Microsoft.CSharp": "4.7.0",
+          "RagePluginHook": "1.86.1"
+        }
+      },
+      "RagePluginHook": {
+        "type": "Direct",
+        "requested": "[1.124.0, )",
+        "resolved": "1.124.0",
+        "contentHash": "iHMdhl/DZc3le5f34wwHkSmFo41O8Te2V/LfqJ6mp9OwKvxH0FMwiUZN4BpOX2cdzGg3aLD1bCCuehGCxsNBgw=="
+      }
+    }
+  }
+}

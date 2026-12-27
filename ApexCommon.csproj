@@ -1,68 +1,44 @@
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
-    <ProjectGuid>{C91A34F2-7B40-4E12-8D95-1F02E8A74C11}</ProjectGuid>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ApexCommon</RootNamespace>
     <AssemblyName>ApexCommon</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <PlatformTarget>x64</PlatformTarget>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DocumentationFile>bin\Release\ApexCommon.xml</DocumentationFile>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DocumentationFile>bin/$(Configuration)/ApexCommon.xml</DocumentationFile>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
+    <Compile Remove="tests/**/*.cs" />
+    <Compile Remove="references/**/*.cs" />
+    <None Remove="tests/**/*" />
+    <None Remove="references/**/*" />
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="RagePluginHook">
-      <HintPath>libs\RagePluginHook.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ApexSuiteBus.cs" />
-    <Compile Include="PolicingRedefinedBridge.cs" />
-    <Compile Include="ElsCompatibilityBridge.cs" />
-    <Compile Include="VoiceDispatchBridge.cs" />
-    <Compile Include="BackupDispatchBridge.cs" />
-    <Compile Include="InputHelper.cs" />
-    <Compile Include="Input\FriendlyInput.cs" />
-    <Compile Include="Input\FriendlyKeys.cs" />
-    <Compile Include="Input\FriendlyController.cs" />
-    <Compile Include="NotificationHelper.cs" />
-    <Compile Include="IniHelper.cs" />
-    <Compile Include="DependencyChecker.cs" />
-    <Compile Include="ModCompatibilityGuard.cs" />
-    <Compile Include="ModConflictPolicy.cs" />
-    <Compile Include="SafeExecution.cs" />
-    <Compile Include="SuiteDiagnostics.cs" />
-    <Compile Include="SharedHudLayout.cs" />
-    <Compile Include="PluginLifetime.cs" />
-    <Compile Include="Scenes\CalloutSession.cs" />
-    <Compile Include="Scenes\CustodyBridge.cs" />
-    <Compile Include="Scenes\InteractionPrompt.cs" />
-    <Compile Include="Scenes\SceneCleanup.cs" />
-    <Compile Include="Scenes\SessionChannel.cs" />
-    <Compile Include="Scenes\SmartInteraction.cs" />
-    <Compile Include="NativeSafe.cs" />
-    <Compile Include="WorldScanCache.cs" />
-    <Compile Include="SpawnLocationHelper.cs" />
-    <Compile Include="ApexHudRenderer.cs" />
-    <Compile Include="IntersectionCalmHelper.cs" />
+    <!-- Compile-time only: RagePluginHook is supplied by the game install. -->
+    <PackageReference Include="RagePluginHook" Version="1.124.0">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="RAGENativeUI" Version="1.9.3">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <!-- Reference assemblies let SDK-style net48 builds restore on any OS. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <!-- Source-built LSPDFR signatures only; output is never copied or shipped. -->
+    <ProjectReference Include="references/LspdfrReference/LspdfrReference.csproj">
+      <PrivateAssets>all</PrivateAssets>
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
 </Project>

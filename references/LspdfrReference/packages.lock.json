@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "dependencies": {
+    ".NETFramework,Version=v4.8": {
+      "Microsoft.NETFramework.ReferenceAssemblies.net48": {
+        "type": "Direct",
+        "requested": "[1.0.3, )",
+        "resolved": "1.0.3",
+        "contentHash": "XWKgyeNadNcTQaIVvQB8BrdCNrEar6fo/de1OdQRZ9HFy0jcBSaM8IV5q64ZampsSnC8AlTsACaGZUuoFw41RA=="
+      },
+      "RagePluginHook": {
+        "type": "Direct",
+        "requested": "[1.124.0, )",
+        "resolved": "1.124.0",
+        "contentHash": "iHMdhl/DZc3le5f34wwHkSmFo41O8Te2V/LfqJ6mp9OwKvxH0FMwiUZN4BpOX2cdzGg3aLD1bCCuehGCxsNBgw=="
+      }
+    }
+  }
+}

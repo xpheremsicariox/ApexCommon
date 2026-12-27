@@ -25,6 +25,3 @@ packages/
 *.pfx
 *.key
 *.secrets.json
-
-# Existing first-party downloads/*.dll files are already tracked on purpose.
-# Ignore rules do not remove committed files or older Git history.
