@@ -1,0 +1,99 @@
+name: One-time ApexCommon no-libs references
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 75e5abec95555198efa8131f970cee9b8e75b1ff
+          fetch-depth: 0
+      - name: Apply no-libs reference setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "75e5abec95555198efa8131f970cee9b8e75b1ff"
+          git checkout -b fix/no-libs-references
+          cat > /tmp/patch.b64 <<'PATCH'
+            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
+          PATCH
+          tr -d "[:space:]" < /tmp/patch.b64 | base64 -d | gzip -d | git apply --index
+          git config user.name "Pherem Sicario"
+          git config user.email "pheremsicario@duck.com"
+          git commit -m "Build: compile-only RPH, LSPDFR and RAGENativeUI references without libs"
+          git push origin fix/no-libs-references
