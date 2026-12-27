@@ -41,8 +41,8 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Restore locked packages
-        run: dotnet restore ApexCommon.csproj --locked-mode
+      - name: Restore packages
+        run: dotnet restore ApexCommon.csproj
 
       - name: Test scenes, inputs and cross-domain delivery
         run: dotnet run --project tests/SceneChecks.csproj -c Release
