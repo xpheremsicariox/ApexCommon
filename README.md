@@ -69,6 +69,8 @@ If upgrading from `v1.6.0` or earlier, overwrite `ApexCommon.dll` beside `GTA5.e
   ```
   All three references are compile-time/private-assets only, so ApexCommon does not redistribute RagePluginHook, LSPDFR, or RAGENativeUI and does not gain a new runtime dependency merely from the reference setup. Existing LSPDFR arrest checks remain optional runtime reflection probes. See [Public Release Gate](docs/PUBLIC-RELEASE.md).
 
-[MIT License](LICENSE)
+[GNU General Public License v3.0](LICENSE)
+
+Copyright (c) 2026 PHEREM SICARIO. Distributed versions must remain GPL-3.0, keep copyright and license notices, mark changes, and provide corresponding source.
 
 <p align="center"><strong>APEX DEVELOPMENT</strong><br>Created by Pherem Sicario · © 2026</p>
