@@ -28,6 +28,8 @@ jobs:
       - name: Reject DLL references outside NuGet
         shell: pwsh
         run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $ErrorActionPreference = 'Continue'
           $bad = @(git grep -n -E '<HintPath>|libs[/\\].*\.dll|LSPD First Response\.dll' -- '*.csproj' '*.props' '*.targets')
           if ($LASTEXITCODE -eq 1) { $bad = @() } elseif ($LASTEXITCODE -ne 0) { throw "git grep failed with exit code $LASTEXITCODE" }
           if ($bad.Count -gt 0) { $bad | ForEach-Object { Write-Host $_ }; throw 'Use PackageReference/source reference only; no libs folder, HintPath, or LSPDFR DLL reference.' }
