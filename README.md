@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/apex-banner.svg" alt="ApexCommon — Apex Development" width="100%"></p>
+<p align="center"><img src="assets/apex-banner.png" alt="ApexCommon — Apex Development" width="100%"></p>
 <h1 align="center">ApexCommon v1.6.1</h1>
 <p align="center"><strong>ApexCommon is required for all Apex plugins to work</strong></p>
 <p align="center"><a href="https://github.com/xpheremsicariox/ApexCommon/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD_v1.6.1-0079c8?style=for-the-badge&logo=github&logoColor=white" alt="Download v1.6.1"></a></p>
