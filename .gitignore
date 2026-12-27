@@ -1,0 +1,30 @@
+# Generated Visual Studio/.NET output
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.pdb
+TestResults/
+
+# Local third-party SDKs and temporary package restores
+libs/
+**/libs/
+*.dll
+*.exe
+*.nupkg
+*.nupkg.zip
+_rph_pkg/
+_rph/
+packages/
+
+# Private local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.secrets.json
+
+# Existing first-party downloads/*.dll files are already tracked on purpose.
+# Ignore rules do not remove committed files or older Git history.

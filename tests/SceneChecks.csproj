@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework Condition="'$(OS)' == 'Windows_NT'">net48</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Scenes/*.cs;../Input/FriendlyInput.cs;../Input/FriendlyController.cs" />
+    <Compile Include="../BackupDispatchBridge.cs;../PluginLifetime.cs;../SuiteDiagnostics.cs;../SafeExecution.cs" />
+    <Reference Include="System.Windows.Forms" Condition="'$(TargetFramework)' == 'net48'" />
+    <Compile Include="../Input/FriendlyKeys.cs" Condition="'$(TargetFramework)' == 'net48'" />
+  </ItemGroup>
+</Project>
