@@ -64,7 +64,7 @@ If upgrading from `v1.6.0` or earlier, overwrite `ApexCommon.dll` beside `GTA5.e
 - **Release Build (.NET SDK, x64, .NET Framework 4.8):**
   No `libs/` folder or local game DLL is needed. NuGet restores exact compile-time RagePluginHook 1.124.0 and RAGENativeUI 1.9.3 pinned in `packages.lock.json`; neither is copied to build output or shipped. LSPDFR signatures come from the source-built reference project in `references/LspdfrReference` (assembly identity `LSPD First Response` 0.4.0.0, exact duty-event delegate and pursuit/arrest signatures used by Apex plugins); its output is compile-time only and never shipped.
   ```bash
-  dotnet restore ApexCommon.csproj --locked-mode
+  dotnet restore ApexCommon.csproj
   dotnet build ApexCommon.csproj -c Release --no-restore
   ```
   All three references are compile-time/private-assets only, so ApexCommon does not redistribute RagePluginHook, LSPDFR, or RAGENativeUI and does not gain a new runtime dependency merely from the reference setup. Existing LSPDFR arrest checks remain optional runtime reflection probes. See [Public Release Gate](docs/PUBLIC-RELEASE.md).
